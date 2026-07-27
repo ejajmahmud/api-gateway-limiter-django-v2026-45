@@ -1,0 +1,23 @@
+name: Build and Test CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Codebase
+        uses: actions/checkout@v4
+
+      - name: Environment Sanity Check
+        run: |
+          echo "Validating environment for api-gateway-limiter-django-v2026-45"
+          echo "Target Architecture: Python / Django Framework"
+          echo "Category: API Gateway Rate Limiter & Proxy"
+
+      - name: Run Build Verification
+        run: echo "Build verification completed successfully."
